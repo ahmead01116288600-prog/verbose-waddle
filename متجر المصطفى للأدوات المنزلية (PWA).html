@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="متجر المصطفى" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>متجر المصطفى للأدوات المنزلية | منصة منوعات</title>
+  <!-- استدعاء خط Cairo للغة العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- استدعاء Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 font-sans antialiased pb-28">
+
+  <!-- الترويسة (Header) -->
+  <header class="bg-gradient-to-bl from-[#0f766e] to-[#115e59] text-white pt-8 pb-11 px-4 rounded-b-3xl shadow-lg relative overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <!-- شارة منصة منوعات -->
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-amber-300 mb-3">
+        <span>✨</span>
+        <span>منصة منوعات التجارية</span>
+      </div>
+
+      <!-- اسم المتجر والوصف -->
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+        متجر المصطفى للأدوات المنزلية
+      </h1>
+      <p class="text-sm sm:text-base text-teal-50 max-w-xl mx-auto mb-6 leading-relaxed">
+        تشكيلة متكاملة من أرقى أدوات المطبخ، الحلل، ومنظمات البيت العصرية بأفضل الأسعار والجودة المضمونة.
+      </p>
+
+      <!-- أزرار الترويسة -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a id="headerWaBtn" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-full shadow-md transition transform active:scale-95 text-sm sm:text-base">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>تواصل معنا واتساب</span>
+        </a>
+
+        <button id="installAppBtn" type="button"
+           class="hidden inline-flex items-center gap-2 bg-white text-[#0f766e] hover:bg-teal-50 font-extrabold px-5 py-2.5 rounded-full shadow-md transition transform active:scale-95 text-sm sm:text-base">
+          <span>📲</span>
+          <span>تثبيت التطبيق على الهاتف</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-5xl mx-auto px-4 -mt-5 relative z-20">
+
+    <!-- شريط البحث الفوري -->
+    <div class="bg-white p-2 rounded-2xl shadow-md border border-slate-200/80 mb-5 flex items-center gap-2">
+      <div class="pr-3 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/></svg>
+      </div>
+      <input id="searchInput" type="text"
+             placeholder="ابحث عن حلة، طقم، علب حفظ، مصفاة، أو قسم..."
+             class="w-full py-2.5 px-2 text-sm sm:text-base bg-transparent focus:outline-none text-slate-800 placeholder-slate-400" />
+      <button id="clearSearchBtn" type="button" class="hidden text-xs font-bold text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-xl bg-slate-100">
+        مسح
+      </button>
+    </div>
+
+    <!-- أزرار تصفية الأقسام -->
+    <div id="categoriesBar" class="flex items-center gap-2 overflow-x-auto pb-2 mb-6">
+      <!-- يتم توليد الأزرار ديناميكياً -->
+    </div>
+
+    <!-- شبكة عرض المنتجات -->
+    <section aria-label="قائمة المنتجات">
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- يتم توليد بطاقات المنتجات ديناميكياً -->
+      </div>
+
+      <!-- رسالة عند عدم وجود نتائج -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center my-4">
+        <p class="text-slate-600 font-bold text-base mb-2">لا توجد منتجات مطابقة لبحثك حالياً</p>
+        <p class="text-slate-400 text-sm mb-4">جرّب البحث بكلمة أخرى أو اختر قسم "الكل"</p>
+        <button id="resetFiltersBtn" type="button" class="bg-[#0f766e] text-white font-bold px-5 py-2 rounded-xl text-sm">
+          عرض جميع المنتجات
+        </button>
+      </div>
+    </section>
+
+    <!-- قسم تحميل ملفات التطبيق الثلاثة الجاهزة للرفع على GitHub Pages -->
+    <section id="pwaSetupSection" class="mt-10 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-700">
+      <div class="flex flex-col gap-2 border-b border-slate-700/80 pb-5 mb-6">
+        <div class="inline-flex items-center gap-2 bg-amber-400/15 text-amber-300 border border-amber-400/30 w-fit px-3.5 py-1 rounded-full text-xs font-extrabold">
+          <span>🚀</span>
+          <span>تجهيز التطبيق (PWA) للنشر على GitHub Pages</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+          تحميل ملفات المشروع الثلاثة الجاهزة
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          حمّل الملفات الثلاثة التالية على هاتفك بالضغط على كل زر، ثم ارفعها معاً داخل مستودعك على GitHub ليصبح متجرك قابلاً للتثبيت كتطبيق موبايل حقيقي بأيقونة واسم مستقل.
+        </p>
+      </div>
+
+      <!-- أزرار تحميل الملفات الثلاثة -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
+        <button id="dlIndexBtn" type="button"
+                class="flex flex-col items-center justify-center gap-1.5 bg-[#0f766e] hover:bg-teal-600 text-white font-extrabold p-4 rounded-2xl shadow-md transition transform active:scale-95 border border-teal-500/40">
+          <div class="flex items-center gap-2 text-base">
+            <span>📄</span>
+            <span>تحميل index.html</span>
+          </div>
+          <span class="text-[11px] font-semibold text-teal-100">واجهة المتجر + ربط التطبيق</span>
+        </button>
+
+        <button id="dlManifestBtn" type="button"
+                class="flex flex-col items-center justify-center gap-1.5 bg-[#f59e0b] hover:bg-amber-400 text-slate-950 font-extrabold p-4 rounded-2xl shadow-md transition transform active:scale-95">
+          <div class="flex items-center gap-2 text-base">
+            <span>📱</span>
+            <span>تحميل manifest.json</span>
+          </div>
+          <span class="text-[11px] font-bold text-slate-800">اسم وأيقونة ولون التطبيق</span>
+        </button>
+
+        <button id="dlSwBtn" type="button"
+                class="flex flex-col items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-900 font-extrabold p-4 rounded-2xl shadow-md transition transform active:scale-95">
+          <div class="flex items-center gap-2 text-base">
+            <span>⚙️</span>
+            <span>تحميل sw.js</span>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-600">ملف Service Worker للتثبيت</span>
+        </button>
+      </div>
+
+      <!-- تعليمات مختصرة وواضحة للنشر والتثبيت -->
+      <div class="bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10">
+        <h3 class="text-sm sm:text-base font-extrabold text-amber-300 mb-3">
+          خطوات الرفع وتفعيل التطبيق في 3 خطوات:
+        </h3>
+        <ol class="space-y-2 text-xs sm:text-sm text-slate-200 list-decimal list-inside leading-relaxed">
+          <li>
+            اضغط على الأزرار الثلاثة بالأعلى لتنزيل <strong class="text-white">index.html</strong> و <strong class="text-white">manifest.json</strong> و <strong class="text-white">sw.js</strong> في مجلد التنزيلات بهاتفك.
+          </li>
+          <li>
+            افتح مستودعك على GitHub، اضغط <strong class="text-white">Add file ← Upload files</strong>، اختر الملفات الثلاثة معاً ثم اضغط <strong class="text-emerald-400">Commit changes</strong>.
+          </li>
+          <li>
+            ادخل على <strong class="text-white">Settings ← Pages</strong>، اختر الفرع <strong class="text-white">main</strong> ثم اضغط <strong class="text-white">Save</strong>؛ وبعد دقيقة افتح الرابط في المتصفح واختر <strong class="text-amber-300">"تثبيت التطبيق"</strong>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- قسم منصة منوعات والتوسع المستقبلي -->
+    <section class="mt-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="mb-5">
+        <span class="inline-block bg-teal-50 text-[#0f766e] text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+          رؤية منصة منوعات
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          منصة منوعات — شبكة متاجر محلية متكاملة
+        </h2>
+        <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+          يُعد <strong>متجر المصطفى للأدوات المنزلية</strong> المحطة الأولى والأساسية على منصة <strong>منوعات</strong>، حيث نعمل على توفير تطبيقات وروابط مستقلة وسريعة لكل نشاط تجاري.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-[#0f766e]">نشط الآن</div>
+            <div class="font-extrabold text-slate-900 text-sm sm:text-base">متجر المصطفى للأدوات المنزلية</div>
+          </div>
+          <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-amber-600">قريباً</div>
+            <div class="font-bold text-slate-700 text-sm">متجر جديد على منصة منوعات</div>
+          </div>
+          <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-full">توسع</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-500">متاح للإضافة</div>
+            <div class="font-bold text-slate-700 text-sm">إضافة محل أو نشاط تجاري جديد</div>
+          </div>
+          <span class="text-xs bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-full">+ متجر</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs sm:text-sm text-slate-500 mt-8">
+      جميع الحقوق محفوظة © متجر المصطفى للأدوات المنزلية — إحدى متاجر منصة منوعات
+    </footer>
+  </main>
+
+  <!-- شريط السلة العائم في الأسفل -->
+  <div id="floatingCartBar" class="fixed bottom-4 inset-x-4 max-w-3xl mx-auto z-40 hidden">
+    <div class="bg-slate-900 text-white rounded-2xl p-3.5 sm:px-5 shadow-2xl border border-slate-700 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#f59e0b] text-slate-950 font-extrabold w-10 h-10 rounded-xl flex items-center justify-center text-base" id="cartCountBadge">
+          0
+        </div>
+        <div>
+          <div class="text-xs text-slate-300">إجمالي السلة المجمعة</div>
+          <div class="font-extrabold text-base sm:text-lg text-amber-300" id="cartTotalText">0 ج.م</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="openCartModalBtn" type="button"
+                class="bg-white/10 hover:bg-white/20 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+          مراجعة السلة
+        </button>
+        <button id="sendCartWaBtn" type="button"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+          <span>إرسال الطلب واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة مراجعة السلة (Modal) -->
+  <div id="cartModal" class="fixed inset-0 bg-slate-950/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">سلة مشترياتك — متجر المصطفى</h3>
+        <button id="closeCartModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="overflow-y-auto space-y-3 flex-1 pr-1">
+        <!-- عناصر السلة -->
+      </div>
+
+      <div class="border-t border-slate-100 pt-4 mt-4">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-bold text-slate-600">الإجمالي التقديري:</span>
+          <span class="text-xl font-extrabold text-[#0f766e]" id="modalTotalText">0 ج.م</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="clearCartBtn" type="button" class="px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-bold text-sm hover:bg-rose-100">
+            إفراغ السلة
+          </button>
+          <button id="modalSendWaBtn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md">
+            إرسال الطلب المجمع عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق (Toast) -->
+  <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    تم التنفيذ
+  </div>
+
+  <script>
+    // رقم الواتساب المعتمد لمتجر المصطفى
+    const WHATSAPP_NUMBER = "201116288600";
+
+    // قائمة الأقسام
+    const CATEGORIES = [
+      "الكل",
+      "أدوات الطهي",
+      "حفظ وتنظيم",
+      "أدوات المطبخ",
+      "أطقم ضيافة",
+      "طلبات خاصة"
+    ];
+
+    // بيانات منتجات متجر المصطفى للأدوات المنزلية
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "طقم حلل طهي جرانيت 10 قطع",
+        category: "أدوات الطهي",
+        badge: "الأكثر طلباً",
+        badgeType: "hot",
+        desc: "توزيع مثالي للحرارة، طلاء غير لاصق آمن تماماً، ومقابض عازلة للحرارة.",
+        price: 1850,
+        priceText: "1850 ج.م",
+        icon: "🍲"
+      },
+      {
+        id: 2,
+        title: "طقم علب حفظ الطعام 12 قطعة محكمة الغلق",
+        category: "حفظ وتنظيم",
+        badge: "متوفر",
+        badgeType: "available",
+        desc: "خامة صحية خالية من BPA لحفظ البقوليات والجبن والخضروات في الثلاجة.",
+        price: 220,
+        priceText: "220 ج.م",
+        icon: "🥡"
+      },
+      {
+        id: 3,
+        title: "طقم توزيع وملاعق مطبخ سيليكون بستاند",
+        category: "أدوات المطبخ",
+        badge: "سعر خاص",
+        badgeType: "offer",
+        desc: "11 قطعة مقاومة للحرارة العالية لا تسبب خدش أواني الطهي مع حامل أنيق.",
+        price: 260,
+        priceText: "260 ج.م",
+        icon: "🥄"
+      },
+      {
+        id: 4,
+        title: "طقم كاسات وعصير كريستال للضيافة 6 قطع",
+        category: "أطقم ضيافة",
+        badge: "الأكثر طلباً",
+        badgeType: "hot",
+        desc: "تصميم عصري فاخر بلمعة عالية يناسب العزومات والمناسبات العائلية.",
+        price: 340,
+        priceText: "340 ج.م",
+        icon: "🥂"
+      },
+      {
+        id: 5,
+        title: "مصفاة ستانلس ستيل مزدوجة للخضار والمكرونة",
+        category: "أدوات المطبخ",
+        badge: "متوفر",
+        badgeType: "available",
+        desc: "ستانلس مقاوم للصدأ بقاعدة ثابتة ومقابض جانبية مريحة للاستخدام اليومي.",
+        price: 145,
+        priceText: "145 ج.م",
+        icon: "🥗"
+      },
+      {
+        id: 6,
+        title: "منظم أدراج ومطبخ متعدد الطبقات",
+        category: "حفظ وتنظيم",
+        badge: "سعر خاص",
+        badgeType: "offer",
+        desc: "يوفر مساحة كبيرة داخل دواليب المطبخ ويرتب التوابل والبرطمانات بذكاء.",
+        price: 175,
+        priceText: "175 ج.م",
+        icon: "🗄️"
+      },
+      {
+        id: 7,
+        title: "طقم صواني تقديم ميلامين فاخر 3 مقاسات",
+        category: "أطقم ضيافة",
+        badge: "متوفر",
+        badgeType: "available",
+        desc: "مقاومة للكسر وسهلة التنظيف بنقوش راقية تناسب تقديم المشروبات والحلويات.",
+        price: 290,
+        priceText: "290 ج.م",
+        icon: "🍽️"
+      },
+      {
+        id: 8,
+        title: "مقلاة عميقة غير لاصقة بغطاء زجاجي",
+        category: "أدوات الطهي",
+        badge: "سعر خاص",
+        badgeType: "offer",
+        desc: "مقاس 28 سم مثالية للتحمير والتسوية السريعة بأقل كمية دهون.",
+        price: 420,
+        priceText: "420 ج.م",
+        icon: "🍳"
+      },
+      {
+        id: 9,
+        title: "تجهيز جهاز عروسة أو طلبية خاصة",
+        category: "طلبات خاصة",
+        badge: "متوفر",
+        badgeType: "available",
+        desc: "اكتب قائمة الأدوات أو الأطقم المطلوبة وسنوفرها لك بخصم خاص للكميات.",
+        price: 0,
+        priceText: "حسب الطلب",
+        icon: "🎁"
+      }
+    ];
+
+    // محتوى ملف manifest.json الجاهز للتطبيق
+    const MANIFEST_CONTENT = JSON.stringify(
+      {
+        name: "متجر المصطفى للأدوات المنزلية",
+        short_name: "متجر المصطفى",
+        description: "تشكيلة متكاملة من أدوات المطبخ والمنزل بأفضل الأسعار — منصة منوعات",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#f8fafc",
+        theme_color: "#0f766e",
+        orientation: "portrait",
+        lang: "ar",
+        dir: "rtl",
+        icons: [
+          {
+            src: "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      },
+      null,
+      2
+    );
+
+    // محتوى ملف sw.js الجاهز لتفعيل التثبيت
+    const SW_CONTENT = `const CACHE_NAME = "mostafa-store-v1";
+const ASSETS = ["./", "./index.html", "./manifest.json"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(clients.claim());
+});
+
+self.addEventListener("fetch", (event) => {
+  event.respondWith(
+    fetch(event.request).catch(() => caches.match(event.request))
+  );
+});
+`;
+
+    // حالة التطبيق
+    let activeCategory = "الكل";
+    let searchQuery = "";
+    let cart = {};
+    let deferredInstallPrompt = null;
+
+    // عناصر DOM
+    const categoriesBar = document.getElementById("categoriesBar");
+    const productsGrid = document.getElementById("productsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const emptyState = document.getElementById("emptyState");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const headerWaBtn = document.getElementById("headerWaBtn");
+    const installAppBtn = document.getElementById("installAppBtn");
+
+    // عناصر السلة
+    const floatingCartBar = document.getElementById("floatingCartBar");
+    const cartCountBadge = document.getElementById("cartCountBadge");
+    const cartTotalText = document.getElementById("cartTotalText");
+    const openCartModalBtn = document.getElementById("openCartModalBtn");
+    const sendCartWaBtn = document.getElementById("sendCartWaBtn");
+    const cartModal = document.getElementById("cartModal");
+    const closeCartModalBtn = document.getElementById("closeCartModalBtn");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const modalTotalText = document.getElementById("modalTotalText");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const modalSendWaBtn = document.getElementById("modalSendWaBtn");
+    const toastNotification = document.getElementById("toastNotification");
+
+    // ضبط رابط واتساب العام
+    headerWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      "مرحباً متجر المصطفى للأدوات المنزلية، أود الاستفسار عن المنتجات المتاحة."
+    )}`;
+
+    // إظهار إشعار سريع
+    let toastTimer;
+    function showToast(message) {
+      toastNotification.textContent = message;
+      toastNotification.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastNotification.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    // دالة مساعدة لتنزيل أي ملف نصي
+    function triggerFileDownload(filename, content, mimeType) {
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`تم بدء تحميل ملف ${filename}`);
+      } catch (err) {
+        showToast(`تعذر تحميل ${filename}، حاول مرة أخرى`);
+      }
+    }
+
+    // بناء نسخة نظيفة من index.html للرفع المباشر (بدون قسم التنزيلات المؤقت)
+    function generateCleanIndexHtml() {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      const setupSection = cloneDoc.querySelector("#pwaSetupSection");
+      if (setupSection) {
+        setupSection.remove();
+      }
+      const gridInClone = cloneDoc.querySelector("#productsGrid");
+      if (gridInClone) gridInClone.innerHTML = "";
+      const catsInClone = cloneDoc.querySelector("#categoriesBar");
+      if (catsInClone) catsInClone.innerHTML = "";
+
+      return "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+    }
+
+    // ربط أزرار تحميل الملفات الثلاثة
+    document.getElementById("dlIndexBtn").addEventListener("click", () => {
+      const cleanHtml = generateCleanIndexHtml();
+      triggerFileDownload("index.html", cleanHtml, "text/html;charset=utf-8");
+    });
+
+    document.getElementById("dlManifestBtn").addEventListener("click", () => {
+      triggerFileDownload("manifest.json", MANIFEST_CONTENT, "application/manifest+json;charset=utf-8");
+    });
+
+    document.getElementById("dlSwBtn").addEventListener("click", () => {
+      triggerFileDownload("sw.js", SW_CONTENT, "application/javascript;charset=utf-8");
+    });
+
+    // رسم أزرار الأقسام
+    function renderCategories() {
+      categoriesBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.className = isActive
+          ? "shrink-0 px-4 py-2 rounded-full text-sm font-extrabold bg-[#0f766e] text-white shadow-sm transition"
+          : "shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-[#0f766e] transition";
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        });
+        categoriesBar.appendChild(btn);
+      });
+    }
+
+    function getBadgeStyle(type) {
+      if (type === "hot") return "bg-amber-100 text-amber-800 border-amber-200";
+      if (type === "offer") return "bg-rose-100 text-rose-700 border-rose-200";
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    }
+
+    // رسم بطاقات المنتجات
+    function renderProducts() {
+      productsGrid.innerHTML = "";
+      const filtered = PRODUCTS.filter((item) => {
+        const matchesCat = activeCategory === "الكل" || item.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      filtered.forEach((item) => {
+        const waMsg = encodeURIComponent(
+          `مرحباً متجر المصطفى للأدوات المنزلية، أرغب في طلب:\n• المنتج: ${item.title}\n• السعر: ${item.priceText}`
+        );
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+        const qtyInCart = cart[item.id] || 0;
+
+        const card = document.createElement("article");
+        card.className =
+          "bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold text-[#0f766e] bg-teal-50 px-3 py-1 rounded-full">
+                ${item.category}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${getBadgeStyle(item.badgeType)}">
+                ${item.badge}
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3 mb-2">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-2xl shrink-0">
+                ${item.icon}
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                ${item.title}
+              </h3>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              ${item.desc}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-slate-400 font-semibold">السعر</span>
+              <span class="text-lg font-extrabold text-slate-900">${item.priceText}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="${waUrl}" target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition text-center">
+                <span>اطلب واتساب</span>
+              </a>
+
+              <button type="button" data-add-id="${item.id}"
+                 class="inline-flex items-center justify-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
+                <span>${qtyInCart > 0 ? `في السلة (${qtyInCart}) +` : "إضافة للسلة"}</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        productsGrid.appendChild(card);
+      });
+
+      document.querySelectorAll("[data-add-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-add-id"));
+          addToCart(id);
+        });
+      });
+    }
+
+    // إدارة السلة
+    function addToCart(productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      updateCartUI();
+      renderProducts();
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (product) showToast(`تمت إضافة "${product.title}" للسلة`);
+    }
+
+    function changeCartQty(productId, delta) {
+      if (!cart[productId]) return;
+      cart[productId] += delta;
+      if (cart[productId] <= 0) {
+        delete cart[productId];
+      }
+      updateCartUI();
+      renderProducts();
+      renderCartModalItems();
+    }
+
+    function getCartSummary() {
+      let totalCount = 0;
+      let totalPrice = 0;
+      let hasCustomItem = false;
+      const items = [];
+
+      Object.keys(cart).forEach((idStr) => {
+        const id = Number(idStr);
+        const qty = cart[id];
+        const product = PRODUCTS.find((p) => p.id === id);
+        if (product && qty > 0) {
+          totalCount += qty;
+          if (product.price > 0) {
+            totalPrice += product.price * qty;
+          } else {
+            hasCustomItem = true;
+          }
+          items.push({ product, qty });
+        }
+      });
+
+      return { totalCount, totalPrice, hasCustomItem, items };
+    }
+
+    function updateCartUI() {
+      const { totalCount, totalPrice, hasCustomItem } = getCartSummary();
+      if (totalCount === 0) {
+        floatingCartBar.classList.add("hidden");
+        cartModal.classList.add("hidden");
+        cartModal.classList.remove("flex");
+        return;
+      }
+
+      floatingCartBar.classList.remove("hidden");
+      cartCountBadge.textContent = totalCount;
+      const formattedTotal =
+        totalPrice > 0
+          ? `${totalPrice} ج.م${hasCustomItem ? " + طلب خاص" : ""}`
+          : "حسب الطلب";
+      cartTotalText.textContent = formattedTotal;
+      modalTotalText.textContent = formattedTotal;
+    }
+
+    function renderCartModalItems() {
+      const { items } = getCartSummary();
+      cartItemsList.innerHTML = "";
+      items.forEach(({ product, qty }) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/70";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-slate-900 truncate">${product.title}</div>
+            <div class="text-xs text-[#0f766e] font-bold">${product.priceText} × ${qty}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-dec="${product.id}" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-extrabold text-slate-700">-</button>
+            <span class="font-extrabold text-sm w-5 text-center">${qty}</span>
+            <button type="button" data-inc="${product.id}" class="w-8 h-8 rounded-lg bg-[#0f766e] text-white font-extrabold">+</button>
+          </div>
+        `;
+        cartItemsList.appendChild(row);
+      });
+
+      cartItemsList.querySelectorAll("[data-dec]").forEach((b) => {
+        b.addEventListener("click", () => changeCartQty(Number(b.getAttribute("data-dec")), -1));
+      });
+      cartItemsList.querySelectorAll("[data-inc]").forEach((b) => {
+        b.addEventListener("click", () => changeCartQty(Number(b.getAttribute("data-inc")), 1));
+      });
+    }
+
+    function sendConsolidatedWhatsAppOrder() {
+      const { items, totalPrice, hasCustomItem } = getCartSummary();
+      if (items.length === 0) return;
+
+      const lines = items.map(
+        ({ product, qty }, idx) =>
+          `${idx + 1}. ${product.title} (الكمية: ${qty}) — ${product.priceText}`
+      );
+      const totalLine =
+        totalPrice > 0
+          ? `الإجمالي التقديري: ${totalPrice} ج.م${hasCustomItem ? " + أصناف حسب الطلب" : ""}`
+          : "الإجمالي: حسب تسعير الطلب الخاص";
+
+      const fullMessage = `مرحباً متجر المصطفى للأدوات المنزلية، أرغب في تأكيد الطلب المجمع التالي:\n\n${lines.join(
+        "\n"
+      )}\n\n${totalLine}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMessage)}`, "_blank");
+    }
+
+    // أحداث البحث والتصفية
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      renderProducts();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      activeCategory = "الكل";
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      renderCategories();
+      renderProducts();
+    });
+
+    // أحداث السلة
+    openCartModalBtn.addEventListener("click", () => {
+      renderCartModalItems();
+      cartModal.classList.remove("hidden");
+      cartModal.classList.add("flex");
+    });
+
+    closeCartModalBtn.addEventListener("click", () => {
+      cartModal.classList.add("hidden");
+      cartModal.classList.remove("flex");
+    });
+
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) {
+        cartModal.classList.add("hidden");
+        cartModal.classList.remove("flex");
+      }
+    });
+
+    clearCartBtn.addEventListener("click", () => {
+      cart = {};
+      updateCartUI();
+      renderProducts();
+      showToast("تم إفراغ السلة");
+    });
+
+    sendCartWaBtn.addEventListener("click", sendConsolidatedWhatsAppOrder);
+    modalSendWaBtn.addEventListener("click", sendConsolidatedWhatsAppOrder);
+
+    // تسجيل Service Worker ودعم زر تثبيت التطبيق PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installAppBtn.classList.remove("hidden");
+    });
+
+    installAppBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        installAppBtn.classList.add("hidden");
+      }
+      deferredInstallPrompt = null;
+    });
+
+    // التشغيل الأولي
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
